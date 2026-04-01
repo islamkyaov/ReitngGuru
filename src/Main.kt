@@ -11,12 +11,27 @@ data class Dish(
         println("Ингредиенты: ${ingredients.joinToString(", ")}")
     }
 }
+
+fun readDishName(): String {
+    println("Введите название блюда:")
+    return readLine() ?: ""
+}
+
+fun readDishPrice(): Double {
+    println("Введите цену блюда:")
+    return readLine()?.toDoubleOrNull() ?: 0.0
+}
+
 fun main() {
     val dish = Dish(
         id = 1,
-        name = "Паста",
+        name = readDishName(),
         category = "Основное блюдо",
         ingredients = listOf("макароны", "соус", "сыр")
     )
+
+    val price = readDishPrice()
+
     dish.printInfo()
+    println("Цена: $price")
 }
